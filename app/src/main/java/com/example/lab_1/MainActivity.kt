@@ -1,6 +1,7 @@
 package com.example.lab_1
 
 import android.annotation.SuppressLint
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -27,11 +28,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -39,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.window.core.layout.WindowWidthSizeClass
 import com.example.lab_1.theme.Lab_1Theme
 
 class MainActivity : ComponentActivity() {
@@ -62,6 +66,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun BusinessCardScreen() {
+    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -101,24 +107,63 @@ fun BusinessCardScreen() {
             modifier = Modifier.padding(top = 4.dp)
         )
 
-        Spacer(modifier = Modifier.height(64.dp))
 
-        ContactRow(
-            icon = Icons.Default.Call,
-            text = stringResource(R.string.phone)
-        )
-        ContactRow(
-            icon = Icons.Default.AccountCircle,
-            text = stringResource(R.string.github)
-        )
-        ContactRow(
-            icon = Icons.Default.Email,
-            text = stringResource(R.string.email)
-        )
-        ContactRow(
-            icon = Icons.Default.LocationOn,
-            text = stringResource(R.string.location)
-        )
+        if (isLandscape) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.End,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    ContactRow(
+                        icon = Icons.Default.Call,
+                        text = stringResource(R.string.phone)
+                    )
+                    ContactRow(
+                        icon = Icons.Default.AccountCircle,
+                        text = stringResource(R.string.github)
+                    )
+                }
+
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    ContactRow(
+                        icon = Icons.Default.Email,
+                        text = stringResource(R.string.email)
+                    )
+                    ContactRow(
+                        icon = Icons.Default.LocationOn,
+                        text = stringResource(R.string.location)
+                    )
+                }
+            }
+
+        } else {
+            Spacer(modifier = Modifier.height(64.dp))
+            ContactRow(
+                icon = Icons.Default.Call,
+                text = stringResource(R.string.phone)
+            )
+            ContactRow(
+                icon = Icons.Default.AccountCircle,
+                text = stringResource(R.string.github)
+            )
+            ContactRow(
+                icon = Icons.Default.Email,
+                text = stringResource(R.string.email)
+            )
+            ContactRow(
+                icon = Icons.Default.LocationOn,
+                text = stringResource(R.string.location)
+            )
+        }
     }
 }
 
