@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">My Business Card</string>
+    <string name="name">Алексей Багишев</string>
+    <string name="profession">Full-Stack Веб разработчик (React, Next.js, TypeScript, Nest.js, MongoDB, Docker, CI/CD)</string>
+    <string name="email">alexey.bagishev.dev@gmail.com</string>
+    <string name="github">github/Bagamolbaga</string>
+    <string name="phone">+49 123 456789</string>
+    <string name="location">Ижевск, Удмуртия</string>
+    <string name="title_activity_main">MainActivity</string>
+</resources>
