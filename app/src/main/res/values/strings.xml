@@ -1,3 +1,10 @@
 <resources>
-    <string name="app_name">Lab-1</string>
+    <string name="app_name">My Business Card</string>
+    <string name="name">Alexey Bagishev</string>
+    <string name="profession">Full-Stack Web Developer (React, Next.js, TypeScript, Nest.js, MongoDB, Docker, CI/CD)</string>
+    <string name="email">alexey.bagishev.dev@gmail.com</string>
+    <string name="github">github/Bagamolbaga</string>
+    <string name="phone">+49 123 456789</string>
+    <string name="location">Izhevsk, Udmurtiya</string>
+    <string name="title_activity_main">MainActivity</string>
 </resources>
